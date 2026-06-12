@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YouTube</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f9f9f9;
+}
+
+/* Top Bar */
+.navbar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:60px;
+    background:#fff;
+    border-bottom:1px solid #ddd;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 20px;
+    z-index:1000;
+}
+
+.left{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+#menuBtn{
+    font-size:22px;
+    cursor:pointer;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:24px;
+    font-weight:bold;
+}
+
+.logo-icon{
+    width:32px;
+    height:24px;
+    background:red;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:6px;
+    font-size:12px;
+}
+
+.search-box{
+    width:45%;
+    display:flex;
+}
+
+.search-box input{
+    flex:1;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:25px 0 0 25px;
+    outline:none;
+}
+
+.search-box button{
+    width:60px;
+    border:1px solid #ccc;
+    border-left:none;
+    background:#f0f0f0;
+    border-radius:0 25px 25px 0;
+    cursor:pointer;
+}
+
+.right{
+    display:flex;
+    gap:20px;
+    font-size:20px;
+}
+
+/* Sidebar */
+.sidebar{
+    position:fixed;
+    top:60px;
+    left:0;
+    width:220px;
+    height:100%;
+    background:white;
+    border-right:1px solid #ddd;
+    transition:0.3s;
+    overflow:hidden;
+}
+
+.sidebar.collapsed{
+    width:70px;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar li{
+    padding:16px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+    cursor:pointer;
+}
+
+.sidebar li:hover{
+    background:#f1f1f1;
+}
+
+.text{
+    white-space:nowrap;
+}
+
+.sidebar.collapsed .text{
+    display:none;
+}
+
+/* Content */
+.content{
+    margin-top:80px;
+    margin-left:240px;
+    padding:20px;
+    transition:0.3s;
+}
+
+.content.expand{
+    margin-left:90px;
+}
+
+.video-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+    gap:20px;
+}
+
+.video-card{
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+.thumbnail{
+    width:100%;
+    height:200px;
+}
+
+.thumbnail iframe{
+    width:100%;
+    height:100%;
+    border:none;
+}
+
+.video-info{
+    padding:12px;
+}
+
+.video-title{
+    font-weight:bold;
+    margin-bottom:5px;
+}
+
+.channel{
+    color:#666;
+    font-size:14px;
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+
+    <div class="left">
+        <i class="fas fa-bars" id="menuBtn"></i>
+
+        <div class="logo">
+            <div class="logo-icon">▶</div>
+            <span>YouTube</span>
+        </div>
+    </div>
+
+    <div class="search-box">
+        <input type="text" placeholder="Search">
+        <button>
+            <i class="fas fa-search"></i>
+        </button>
+    </div>
+
+    <div class="right">
+        <i class="fas fa-video"></i>
+        <i class="fas fa-bell"></i>
+        <i class="fas fa-user-circle"></i>
+    </div>
+
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+    <ul>
+        <li>
+            <i class="fas fa-home"></i>
+            <span class="text">Home</span>
+        </li>
+
+        <li>
+            <i class="fas fa-film"></i>
+            <span class="text">Shorts</span>
+        </li>
+
+        <li>
+            <i class="fas fa-play-circle"></i>
+            <span class="text">Subscriptions</span>
+        </li>
+
+        <li>
+            <i class="fas fa-history"></i>
+            <span class="text">History</span>
+        </li>
+
+        <li>
+            <i class="fas fa-list"></i>
+            <span class="text">Playlists</span>
+        </li>
+
+        <li>
+            <i class="fas fa-thumbs-up"></i>
+            <span class="text">Liked Videos</span>
+        </li>
+
+        <li>
+            <i class="fas fa-cog"></i>
+            <span class="text">Settings</span>
+        </li>
+    </ul>
+</div>
+
+<!-- CONTENT -->
+<div class="content" id="content">
+
+    <div class="video-grid">
+
+        <div class="video-card">
+            <div class="thumbnail">
+                <iframe src=" c:\Users\ELCOT\OneDrive\Pictures\WhatsApp Video 2026-06-12 at 11.55.59 AM.mp4"allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+                <div class="video-title">CM C.Joseph Vijay...</div>
+            </div>
+        </div>
+
+        <div class="video-card">
+            <div class="thumbnail">
+                <iframe src="c:\Users\ELCOT\OneDrive\Pictures\WhatsApp Video 2026-06-12 at 11.56.00 AM (1).mp4" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+                <div class="video-title">TVL CM of thamil naadu/2026</div>
+            </div>
+        </div>
+
+        <div class="video-card">
+            <div class="thumbnail">
+                <iframe src="c:\Users\ELCOT\OneDrive\Pictures\WhatsApp Video 2026-06-12 at 11.56.01 AM.mp4"allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+                <div class="video-title">Thera Mera love feeling..</div>
+            </div>
+        </div>
+
+        <div class="video-card">
+            <div class="thumbnail">
+                <iframe src="c:\Users\ELCOT\OneDrive\Pictures\instagram_1753259648055(360p).mp4"allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+                <div class="video-title">Raatchasiyo Thevathaiyo </div>
+                <div class="channel">Pyramid Music.1.8 crore views.3 years ago</div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const sidebar = document.getElementById("sidebar");
+const content = document.getElementById("content");
+
+menuBtn.addEventListener("click", () => {
+    sidebar.classList.toggle("collapsed");
+    content.classList.toggle("expand");
+});
+</script>
+
+</body>
+</html>
